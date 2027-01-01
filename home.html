@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FolioZip — PDF Invoice &amp; Receipt Downloader, Excel CSV Export for Gmail</title>
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --navy: #0f172a;
+        --blue: #1d4ed8;
+        --blue-hover: #1e40af;
+        --emerald: #059669;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 20px 60px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 14px 20px;
+        background: var(--navy);
+        color: #ffffff;
+        border-radius: 14px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: var(--blue);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 16px;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+      }
+      nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      nav a:hover {
+        color: #ffffff;
+      }
+      .hero {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 40px 36px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      .eyebrow {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #93c5fd;
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 34px;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        color: var(--blue);
+      }
+      .lead {
+        margin: 0 0 24px;
+        font-size: 16.5px;
+        color: var(--muted);
+        max-width: 720px;
+      }
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--blue);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--blue-hover);
+      }
+      .btn-secondary {
+        background: #f8fafc;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background: #e2e8f0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        color: var(--text);
+      }
+      .card p {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--muted);
+      }
+      .disclosure {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        border-left: 4px solid var(--emerald);
+        border-radius: 12px;
+        padding: 18px 20px;
+        font-size: 14.5px;
+        color: #065f46;
+        margin-bottom: 22px;
+      }
+      .disclosure a {
+        color: #065f46;
+        font-weight: 700;
+      }
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      footer a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <span class="brand-badge">F</span>
+          <span>FolioZip</span>
+        </div>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy &amp; Limited Use</a>
+          <a href="./index.html">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <span class="eyebrow">CHROME EXTENSION · MANIFEST V3 · ZERO SUBSCRIPTION</span>
+        <h1>Turn Gmail, Scanned PDFs &amp; Receipt Photos into <span>16-Field Excel + ZIP</span></h1>
+        <p class="lead">
+          FolioZip is a client-side Chrome extension that helps freelancers and small businesses
+          batch-collect invoices and receipts from Gmail (or local PDF/image files), extract
+          structured tax fields directly using their own Gemini API key (BYOK), review inline, and
+          export Excel-ready CSV &amp; monthly-sorted ZIP archives.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://chromewebstore.google.com/detail/jjanppblenbkjidmlipmbemkhfmdkaol"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Add FolioZip to Chrome
+          </a>
+          <a class="btn btn-secondary" href="./index.html">Read Privacy Policy</a>
+        </div>
+      </section>
+
+      <section id="features" class="grid">
+        <article class="card">
+          <h2>1. Multimodal AI (16 Fields)</h2>
+          <p>
+            Extracts Date, Vendor, Invoice #, Currency, Subtotal, Tax/VAT, Total, Category, Payment
+            Method, Tax ID/VAT, and Confidence — works on electronic PDFs, scanned receipts, and
+            PNG/JPG/WebP photos.
+          </p>
+        </article>
+        <article class="card">
+          <h2>2. Dual Input &amp; Inline Audit</h2>
+          <p>
+            Scan Gmail with read-only OAuth or drop local PDFs/images immediately without logging
+            in. Blurry receipts highlight in amber with 1-click original preview before export.
+          </p>
+        </article>
+        <article class="card">
+          <h2>3. Tax-Ready CSV &amp; Monthly ZIP</h2>
+          <p>
+            Copy directly into Excel/Google Sheets, export UTF-8 BOM CSV with formula-injection
+            protection, and package auto-renamed attachments sorted into <code>YYYY-MM/</code>
+            folders.
+          </p>
+        </article>
+        <article class="card">
+          <h2>4. International &amp; Multilingual</h2>
+          <p>
+            Built-in UI and smart formatting for English, Simplified Chinese, Japanese (T+13), and
+            German/EU (<code>1.234,56 €</code>, <code>DD.MM.YYYY</code>, <code>USt-IdNr.</code>).
+          </p>
+        </article>
+      </section>
+
+      <section id="privacy" class="disclosure">
+        <strong>100% Direct-to-Google Privacy &amp; Limited Use Compliance:</strong> FolioZip
+        operates no backend server and collects no user emails or attachments on developer
+        infrastructure. Gmail read-only access (<code>gmail.readonly</code>) is used exclusively to
+        fetch user-selected invoice emails directly in the browser for local structuring and export.
+        Use and transfer of Google API data strictly adheres to the
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google API Services User Data Policy
+        </a>
+        , including the Limited Use requirements.
+      </section>
+
+      <footer>
+        <div>
+          <a href="./index.html">Privacy Policy</a> ·
+          <a href="mailto:jeremy.warmer@gmail.com">Support: jeremy.warmer@gmail.com</a>
+        </div>
+        <div>FolioZip · Client-Side Chrome Extension · Chrome Web Store ID: jjanppblenbkjidmlipmbemkhfmdkaol</div>
+      </footer>
+    </div>
+  </body>
+</html>
